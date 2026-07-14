@@ -1,0 +1,15 @@
+[package]
+name = "cats"
+version = "0.3.0"
+edition = "2021"
+description = "a minimalist, brutalist terminal text editor"
+
+[dependencies]
+# use-dev-tty: read events from /dev/tty via select() — required on macOS for
+# piped-stdin editing (kqueue cannot poll /dev/tty), and keeps stdin free for data
+crossterm = { version = "0.29", features = ["bracketed-paste", "use-dev-tty", "events"] }
+unicode-width = "0.2"
+
+[profile.release]
+lto = true
+strip = true
